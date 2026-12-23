@@ -50,13 +50,13 @@
   },
   "dependencies": {},
   "icon": "icon.svg",
-  "homepage": "https://github.com/OWNER/dsh-molipark-tokens#readme",
+  "homepage": "https://github.com/pinocaoai/dsh-molipark-tokens#readme",
   "bugs": {
-    "url": "https://github.com/OWNER/dsh-molipark-tokens/issues"
+    "url": "https://github.com/pinocaoai/dsh-molipark-tokens/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OWNER/dsh-molipark-tokens.git"
+    "url": "git+https://github.com/pinocaoai/dsh-molipark-tokens.git"
   },
   "author": "pinocaoai",
   "scripts": {}
