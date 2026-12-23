@@ -1,0 +1,8 @@
+# dsh-molipark-tokens bundle patch.
+#
+# 双面插件：宿主端提供 POST /dsh-molipark-tokens/api（登录、余额、模型目录），
+# 客户端在输入框工具行挂入口按钮、在 shell.overlay 挂账户弹层。
+- insert:
+    - id: dsh-molipark-tokens
+      name: "dsh-molipark-tokens"
+      config: {}

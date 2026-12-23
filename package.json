@@ -1,0 +1,63 @@
+{
+  "name": "dsh-molipark-tokens",
+  "version": "0.1.0",
+  "description": "在 DeepSeek Harness 里直连模力公园（Molipark Tokens，tokens.pinocao.top）：登录账号看余额与今日用量，一键把平台对话模型补进 DSH 模型列表，API Key 与账号密码都能登，按平台实际用量计费。",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-market",
+    "molipark",
+    "pinocao",
+    "tokens",
+    "llm-gateway"
+  ],
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "icon.svg",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.13",
+    "dsh": ">=0.2.1-rc.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "icon": "icon.svg",
+  "homepage": "https://github.com/OWNER/dsh-molipark-tokens#readme",
+  "bugs": {
+    "url": "https://github.com/OWNER/dsh-molipark-tokens/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/dsh-molipark-tokens.git"
+  },
+  "author": "pinocaoai",
+  "scripts": {}
+}
