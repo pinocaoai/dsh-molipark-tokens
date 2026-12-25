@@ -1,0 +1,7 @@
+# 备份文件不该进发布包（files 里列了整个 lib/，靠这里排除）
+lib/*.bak*
+lib/**/*.bak*
+*.bak*
+dist/
+scripts/
+docs/
