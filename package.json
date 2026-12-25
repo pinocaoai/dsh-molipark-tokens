@@ -1,7 +1,7 @@
 {
   "name": "dsh-molipark-tokens",
   "version": "0.1.0",
-  "description": "在 DeepSeek Harness 里直连模力公园（Molipark Tokens，tokens.pinocao.top）：登录账号看余额与今日用量，一键把平台对话模型补进 DSH 模型列表，API Key 与账号密码都能登，按平台实际用量计费。",
+  "description": "在 DeepSeek Harness 里直连模力公园（Molipark Tokens，tokens.pinocao.top）：登录账号看余额与今日用量，一键把平台对话模型补进 DSH 模型列表，API Key 与账号密码都能登，按平台实际用量计费。平台侧现有 5 个带 50 万 token 免费额度的对话模型，登录即可直接试跑。",
   "type": "module",
   "license": "MIT",
   "keywords": [
