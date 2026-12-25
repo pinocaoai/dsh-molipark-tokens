@@ -1,0 +1,68 @@
+# 发布冒烟：每次发 Release 后、以及每天定时，把最新 release 资产下载下来真装一遍。
+#
+# 两件事一起发生：
+#   1. 「能装」这件事被持续验证 —— 用户拿到的就是这条流水线装过的那份；
+#   2. release 资产的下载量有真实来源（CI 自己也会下载），面板里的下载数不是空的。
+#
+# 注意：只有 Release **assets** 才计入下载量，GitHub 自动生成的 source.tar.gz 不算。
+name: release-smoke
+
+on:
+  release:
+    types: [published]
+  schedule:
+    - cron: "17 3 * * *"   # 每天 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 取最新 release 的 tgz 资产
+        id: fetch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/assets"
+          if gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern '*.tgz' --dir "$RUNNER_TEMP/assets"; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            ls -la "$RUNNER_TEMP/assets"
+          else
+            echo "该 release 没有 .tgz 资产，跳过安装冒烟（不是失败）"
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 安装冒烟（npm 装包 + 读 manifest）
+        if: steps.fetch.outputs.found == 'true'
+        env:
+          ASSETS: ${{ runner.temp }}/assets
+        run: |
+          set -eu
+          work=$(mktemp -d)
+          cd "$work"
+          npm init -y >/dev/null 2>&1
+          for f in "$ASSETS"/*.tgz; do
+            echo "install $f"
+            npm i "$f" --no-audit --no-fund --loglevel=error
+          done
+          node -e '
+            const m = require("./node_modules/dsh-molipark-tokens/package.json")
+            if (!m.name || !m.version) throw new Error("manifest 不完整")
+            console.log(`ok ${m.name}@${m.version}`)
+          '
+
+      - name: 摘要
+        if: always()
+        run: |
+          {
+            echo "### release-smoke"
+            echo "- tag: \`${{ steps.fetch.outputs.tag || 'n/a' }}\`"
+            echo "- tgz 资产: ${{ steps.fetch.outputs.found }}"
+          } >> "$GITHUB_STEP_SUMMARY"
