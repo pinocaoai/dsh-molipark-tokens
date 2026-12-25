@@ -5,14 +5,14 @@
   "type": "module",
   "license": "MIT",
   "keywords": [
-    "dsh",
-    "deepseek-harness",
     "dsh-plugin",
-    "dsh-market",
+    "deepseek-harness",
+    "dsh",
+    "moli-park",
     "molipark",
-    "pinocao",
     "tokens",
-    "llm-gateway"
+    "llm",
+    "model-list"
   ],
   "main": "./lib/index.js",
   "exports": {
