@@ -2,7 +2,7 @@
 
 [![stars](https://img.shields.io/github/stars/pinocaoai/dsh-molipark-tokens?style=flat-square)](https://github.com/pinocaoai/dsh-molipark-tokens/stargazers)
 [![license](https://img.shields.io/github/license/pinocaoai/dsh-molipark-tokens?style=flat-square)](LICENSE)
-[![dsh](https://img.shields.io/badge/dsh-%3E%3D0.2.1--rc.3-4d6bfe?style=flat-square)](https://github.com/pinocaoai/dsh-molipark-tokens)
+[![dsh](https://img.shields.io/badge/dsh-%3E%3D0.2.3-4d6bfe?style=flat-square)](https://github.com/pinocaoai/dsh-molipark-tokens)
 
 **在 DeepSeek Harness 里直连模力公园（Molipark Tokens，[tokens.pinocao.top](https://tokens.pinocao.top)）：登录一次，平台目录里 63 个模型一目了然，把其中 35 个对话模型一次性装进 DSH 模型列表，余额和今日用量常驻在输入框右边。**
 
@@ -209,7 +209,7 @@ DSH 宿主凭据存储（`dsh-molipark-tokens/identity`），不进浏览器 loc
 
 密码登录时，如果账号还没有可用密钥，插件会为你在平台创建一把名为「Molipark Tokens 插件」的密钥；也可以完全不用密码登录，只贴 API Key。
 
-兼容性：Node ≥ 22.13、DSH ≥ 0.2.1-rc.3（实测 0.3.0-rc.4）。
+兼容性：Node ≥ 22.13、DSH ≥ 0.2.3（实测 0.3.0-rc.4；0.2.3 起宿主路由默认走 admission，本插件的 HTTP 路由因此受宿主认证保护）。
 
 ## 发布产物
 
